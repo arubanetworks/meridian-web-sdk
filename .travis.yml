@@ -16,6 +16,8 @@ before_install:
   - eval "$(pyenv virtualenv-init -)"
  
   # Install required build dependencies for Python
+  # The Travis image ships a Redis apt source whose signing key is missing, which fails apt-get update
+  - sudo grep -l packages.redis.io /etc/apt/sources.list.d/* | xargs -r sudo rm -f
   - sudo apt-get update
   - sudo apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses-dev xz-utils tk-dev libffi-dev liblzma-dev git
  
